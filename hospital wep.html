@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Hospital - Online Appointment, CT Scan, X-Ray & Best Doctors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f5f8fb;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        /* ===== TOP CALL BAR (FIXED) ===== */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 25px;
+            border-bottom: 3px solid #0a6ebd;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand .logo {
+            width: 42px;
+            height: 42px;
+            background: #0a6ebd;
+            color: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .brand-text h2 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0a6ebd;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+
+        /* CALL BUTTON */
+        .call-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #e53935, #c62828);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 6px 18px rgba(229, 57, 53, 0.45);
+            transition: all 0.3s ease;
+            animation: ring 1.8s infinite;
+        }
+
+        .call-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(229, 57, 53, 0.6);
+        }
+
+        .call-btn:active {
+            transform: scale(0.97);
+        }
+
+        .call-btn .phone-icon {
+            font-size: 20px;
+            animation: wiggle 1.2s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-12deg); }
+            75% { transform: rotate(12deg); }
+        }
+
+        @keyframes ring {
+            0% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.5); }
+            70% { box-shadow: 0 0 0 16px rgba(229, 57, 53, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0); }
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            margin-top: 75px;
+            padding: 55px 25px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f5f8fb 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(10,110,189,0.12), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Left text */
+        .hero-text .badge {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #0a6ebd;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            border: 1px solid #bbdefb;
+        }
+
+        .hero-text h1 {
+            font-size: 34px;
+            font-weight: 800;
+            color: #0f2a44;
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+
+        .hero-text h1 span {
+            color: #0a6ebd;
+        }
+
+        .hero-text p {
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        /* Feature chips */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 26px;
+        }
+
+        .chip {
+            background: #fff;
+            border: 1px solid #dbeafe;
+            color: #0a6ebd;
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 12.5px;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(10,110,189,0.08);
+        }
+
+        .hero-call {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #e53935, #c62828);
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 34px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 700;
+            box-shadow: 0 10px 28px rgba(229, 57, 53, 0.4);
+            transition: 0.3s;
+        }
+
+        .hero-call:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 34px rgba(229, 57, 53, 0.55);
+        }
+
+        .hero-call small {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.9;
+            text-align: left;
+        }
+
+        /* Right doctor photo */
+        .hero-photo {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .doctor-card {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            background: #fff;
+            border-radius: 24px;
+            padding: 14px;
+            box-shadow: 0 18px 45px rgba(10,110,189,0.18);
+            border: 1px solid #e0f2fe;
+        }
+
+        .doctor-card img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 18px;
+            display: block;
+            background: #e3f2fd;
+        }
+
+        .doctor-info {
+            text-align: center;
+            padding: 12px 6px 4px;
+        }
+
+        .doctor-info h3 {
+            font-size: 17px;
+            color: #0f2a44;
+            font-weight: 700;
+        }
+
+        .doctor-info p {
+            font-size: 13px;
+            color: #0a6ebd;
+            font-weight: 600;
+        }
+
+        .doctor-info .exp {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        /* Floating badge on photo */
+        .photo-badge {
+            position: absolute;
+            background: #fff;
+            border-radius: 14px;
+            padding: 10px 14px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #0f2a44;
+        }
+
+        .photo-badge .dot {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(34,197,94,0.2);
+        }
+
+        .photo-badge.b1 {
+            top: 18px;
+            left: -14px;
+        }
+
+        .photo-badge.b2 {
+            bottom: 70px;
+            right: -14px;
+        }
+
+        /* ===== SERVICES ===== */
+        .section {
+            padding: 50px 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 26px;
+            color: #0f2a44;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 26px 20px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            transition: 0.3s;
+            border-top: 4px solid #0a6ebd;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .card .ico {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            color: #0f2a44;
+            margin-bottom: 6px;
+        }
+
+        .card p {
+            font-size: 13.5px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Emergency strip */
+        .emergency-strip {
+            background: linear-gradient(135deg, #c62828, #e53935);
+            color: #fff;
+            text-align: center;
+            padding: 40px 25px;
+            margin-top: 20px;
+        }
+
+        .emergency-strip h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .emergency-strip p {
+            opacity: 0.92;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        .strip-call {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            color: #c62828;
+            text-decoration: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 17px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .strip-call:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #0f2a44;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        footer strong {
+            color: #fff;
+        }
+
+        /* Floating call for mobile */
+        .float-call {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 62px;
+            height: 62px;
+            background: linear-gradient(135deg, #e53935, #c62828);
+            color: #fff;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            text-decoration: none;
+            box-shadow: 0 8px 22px rgba(229,57,53,0.55);
+            animation: ring 1.8s infinite;
+            z-index: 1001;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .hero-photo {
+                order: -1;
+            }
+            .doctor-card {
+                max-width: 300px;
+            }
+            .doctor-card img {
+                height: 280px;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .hero-text .chips {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .top-bar {
+                padding: 8px 14px;
+            }
+            .brand-text h2 {
+                font-size: 14px;
+            }
+            .brand-text span {
+                display: none;
+            }
+            .brand .logo {
+                width: 36px;
+                height: 36px;
+                font-size: 18px;
+            }
+            .call-btn {
+                padding: 10px 18px;
+                font-size: 14px;
+                gap: 6px;
+            }
+            .hero {
+                margin-top: 68px;
+                padding: 40px 18px;
+            }
+            .hero-text h1 {
+                font-size: 25px;
+            }
+            .hero-call {
+                padding: 13px 26px;
+                font-size: 15px;
+            }
+            .doctor-card {
+                max-width: 260px;
+            }
+            .doctor-card img {
+                height: 250px;
+            }
+            .photo-badge.b1 {
+                left: -6px;
+                font-size: 11px;
+            }
+            .photo-badge.b2 {
+                right: -6px;
+                font-size: 11px;
+            }
+            .float-call {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== UPAR WALA CALL BUTTON (FIXED) ===== -->
+    <header class="top-bar">
+        <div class="brand">
+            <div class="logo">H</div>
+            <div class="brand-text">
+                <h2>City Hospital</h2>
+                <span>24×7 Emergency & Diagnostic Care</span>
+            </div>
+        </div>
+
+        <!-- Call button — number 7980357315 -->
+        <a href="tel:7980357315" class="call-btn">
+            <span class="phone-icon">📞</span>
+            <span>Call Now</span>
+        </a>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="hero-inner">
+
+            <!-- Left: Text -->
+            <div class="hero-text">
+                <div class="badge">● 24×7 Emergency Service</div>
+
+                <h1>
+                    Online Hospital <span>Appointment Booking</span>,
+                    CT Scan, X-Ray & Best Doctor Treatment
+                </h1>
+
+                <p>
+                    City Hospital mein aapko milta hai advanced CT Scan, X-Ray,
+                    aur experienced doctors ka best treatment. Ab online appointment
+                    bhi book kar sakte hain — bas Call button touch karein.
+                </p>
+
+                <div class="chips">
+                    <span class="chip">✔ Online Appointment</span>
+                    <span class="chip">✔ CT Scan</span>
+                    <span class="chip">✔ X-Ray</span>
+                    <span class="chip">✔ Best Doctors</span>
+                </div>
+
+                <a href="tel:7980357315" class="hero-call">
+                    <span>📞</span>
+                    <span>
+                        Call: 7980357315
+                        <small>Appointment ke liye touch karein</small>
+                    </span>
+                </a>
+            </div>
+
+            <!-- Right: Doctor Photo -->
+            <div class="hero-photo">
+                <div class="doctor-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80"
+                        alt="Doctor"
+                    >
+                    <div class="doctor-info">
+                        <h3>Dr. Rajesh Sharma</h3>
+                        <p>MD, Senior Consultant</p>
+                        <div class="exp">15+ Years Experience</div>
+                    </div>
+
+                    <div class="photo-badge b1">
+                        <span class="dot"></span> Available Now
+                    </div>
+                    <div class="photo-badge b2">
+                        ⭐ 4.9 Rating
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="section">
+        <div class="section-title">
+            <h2>Hamari Services</h2>
+            <p>Complete healthcare under one roof</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="ico">📅</div>
+                <h3>Online Appointment</h3>
+                <p>Book your doctor appointment easily by calling us.</p>
+            </div>
+            <div class="card">
+                <div class="ico">🧠</div>
+                <h3>CT Scan</h3>
+                <p>Advanced CT Scan facility with accurate reports.</p>
+            </div>
+            <div class="card">
+                <div class="ico">🩻</div>
+                <h3>X-Ray</h3>
+                <p>Quick digital X-Ray with same-day reporting.</p>
+            </div>
+            <div class="card">
+                <div class="ico">👨‍⚕️</div>
+                <h3>Best Doctor Treatment</h3>
+                <p>Experienced specialists for every health issue.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EMERGENCY STRIP ===== -->
+    <section class="emergency-strip">
+        <h2>Emergency? Call Us Now</h2>
+        <p>Hamari team 24 ghante aapki seva mein hai</p>
+        <a href="tel:7980357315" class="strip-call">
+            📞 7980357315
+        </a>
+    </section>
+
+    <footer>
+        © 2024 <strong>City Hospital</strong> — All Rights Reserved
+    </footer>
+
+    <!-- Mobile floating call button -->
+    <a href="tel:7980357315" class="float-call">📞</a>
+
+</body>
+</html>
